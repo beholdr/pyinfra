@@ -11,7 +11,7 @@ def deploy_key():
     homedir = "/root" if user == "root" else f"/home/{user}"
     directory = f"{homedir}/.ssh"
     authorized_keys = f"{directory}/authorized_keys"
-    private_key = f"{directory}/id_ed25519"
+    private_key = f"{directory}/id_ecdsa"
     public_key = f"{private_key}.pub"
     comment = f"{user}@{host.get_fact(Hostname)}"
 
@@ -22,7 +22,7 @@ def deploy_key():
 
     key_generated = server.shell(
         name="Generate SSH key",
-        commands=f"ssh-keygen -t ed25519 -N '' -C '{comment}' -f {private_key}",
+        commands=f"ssh-keygen -t ecdsa -b 384 -N '' -C '{comment}' -f {private_key}",
         _if=lambda: not host.get_fact(File, path=private_key),
     )
 
