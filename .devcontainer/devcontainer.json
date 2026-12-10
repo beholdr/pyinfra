@@ -9,6 +9,7 @@
     "vscode": {
       "extensions": [
         "EditorConfig.EditorConfig",
+        "ms-python.python",
         "task.vscode-task"
       ]
     }
