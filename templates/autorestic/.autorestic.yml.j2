@@ -4,7 +4,7 @@ locations:
   backupdata:
     from:
       - /srv/_dump
-      # - /srv/app/shared/storage/app/public
+      # - /var/lib/docker/volumes/XXX_app_storage/_data/app
     to:
       - yandex
     cron: '5 3 * * 1-6' # https://crontab.guru/#5_3_*_*_1-6
