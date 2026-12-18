@@ -1,1 +1,1 @@
-pyinfra==3.10
+pyinfra==3.11.3
